@@ -63,3 +63,9 @@ desktop.ini
 # ---------------------------------------------
 *.log
 output/
+
+# ---------------------------------------------
+# Fotos dos slides das aulas (ficam so na maquina local;
+# o conteudo delas esta nos anotacoes_do_modulo.md)
+# ---------------------------------------------
+modulo_*/fotos/
