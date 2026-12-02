@@ -112,6 +112,9 @@ python nome_do_script.py
 │   ├── poc1.context_compaction/                 # POC 1: compactação da conversa (resumo + últimos turnos literais)
 │   ├── poc2.retry_behavior_529_vs_429/          # POC 2: retry do SDK em 529 x 429 (MockTransport, sem API)
 │   └── poc3.optimize_multi_turn_agent/          # POC 3: agente de vários turnos com e sem cache_control
+├── modulo_7_walktroughs/
+│   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 7 (walkthroughs dos seis cenários do exame)
+│   └── fotos/                                   # Fotos dos slides (só locais, fora do git)
 ├── README.md
 └── requirements.txt   # Dependências do projeto
 ```
