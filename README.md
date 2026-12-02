@@ -101,7 +101,6 @@ python nome_do_script.py
 │   └── poc1.mcpserver/                          # POC 1: servidor MCP in-process (+ anotacoes_demo.md)
 ├── modulo_4_configurations_and_workflows/
 │   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 4
-│   ├── fotos/                                   # Fotos dos slides (só locais, fora do git)
 │   └── poc1.cloudeconfiguration/                # POC 1: configuração do Claude Code (before/ x after/)
 ├── modulo_5_promptEngeneering_and_structuredOutput/
 │   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 5
@@ -126,6 +125,9 @@ python nome_do_script.py
 | 3 | [POC 1 — Servidor MCP in-process](modulo_3_toolDesign_and_MCP/poc1.mcpserver/README.md) | Servidor MCP criado com o Claude Agent SDK (`@tool` + `create_sdk_mcp_server`) e uma tool que conta os arquivos de um repositório do GitHub por extensão: nome `mcp__<servidor>__<tool>`, `tools` x `allowed_tools`, erros estruturados e credencial (`GITHUB_TOKEN`) no ambiente |
 | 4 | [POC 1 — Configuração do Claude Code de um projeto](modulo_4_configurations_and_workflows/poc1.cloudeconfiguration/README.md) | Refatoração de um `CLAUDE.md` inchado (`before/`) em peças com papéis distintos (`after/`): `CLAUDE.md` enxuto, `.claude/rules/` carregadas por `paths:`, skill `/review` com `context: fork`, permissões em `settings.json` e hook `PreToolUse` que audita e bloqueia comandos Bash |
 | 5 | [POC 1 — Extração estruturada de contratos](modulo_5_promptEngeneering_and_structuredOutput/poc1.extractor/README.pt-BR.md) | Extração de metadados de contratos com schema Pydantic como tool (`strict: true` + `tool_choice` forçado), validação semântica em código, retry com o erro devolvido como `tool_result` (e o caso em que o retry não resolve: fonte inconsistente → revisão humana) e extração em lote pela Message Batches API (`custom_id`, 50% do custo) |
+| 6 | [POC 1 — Compactação de contexto](modulo_6_contextManagement_and_reliability/poc1.context_compaction/README.md) | O mecanismo do `/compact` pela API: resume os turnos 1–8 de uma conversa de suporte, mantém os turnos 9–10 literais e compara a contagem de tokens antes e depois com `count_tokens` (modo `--mock` sem chave de API) |
+| 6 | [POC 2 — Retry: 429 x 529](modulo_6_contextManagement_and_reliability/poc2.retry_behavior_529_vs_429/README.md) | Retry automático do SDK nos dois erros, provocados com `MockTransport` (sem chamadas à API): `RateLimitError` (limite da sua organização) x `OverloadedError` (capacidade da Anthropic) e a resposta certa para cada um |
+| 6 | [POC 3 — Agente com prefixo compartilhado em cache](modulo_6_contextManagement_and_reliability/poc3.optimize_multi_turn_agent/README.md) | Agente de suporte rodando cinco perguntas sem cache e com `cache_control` no system prompt e na última tool: custo por chamada a partir de `response.usage`, prêmio da escrita na chamada 1 e leituras a 0,1x nas seguintes |
 
 ## Referências
 
