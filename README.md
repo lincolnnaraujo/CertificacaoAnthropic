@@ -92,9 +92,40 @@ python nome_do_script.py
 ├── .env.example       # Modelo das variáveis de ambiente (sem segredos)
 ├── .gitignore
 ├── main.py
+├── modulo_2_agentic_architecture_and_orchestration/
+│   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 2
+│   ├── poc1.fix_broken_loop_with_structured_error/  # POC 1: loop agêntico quebrado x erro estruturado
+│   └── poc2.coordinator_subagents_parallel/     # POC 2: coordenador + subagentes em paralelo (Agent SDK)
+├── modulo_3_toolDesign_and_MCP/
+│   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 3
+│   └── poc1.mcpserver/                          # POC 1: servidor MCP in-process (+ anotacoes_demo.md)
+├── modulo_4_configurations_and_workflows/
+│   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 4
+│   ├── fotos/                                   # Fotos dos slides (só locais, fora do git)
+│   └── poc1.cloudeconfiguration/                # POC 1: configuração do Claude Code (before/ x after/)
+├── modulo_5_promptEngeneering_and_structuredOutput/
+│   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 5
+│   ├── fotos/                                   # Fotos dos slides (só locais, fora do git)
+│   └── poc1.extractor/                          # POC 1: extração estruturada de contratos (tool strict + retry + batch)
+├── modulo_6_contextManagement_and_reliability/
+│   ├── anotacoes_do_modulo.md                   # Anotações de aula do módulo 6
+│   ├── fotos/                                   # Fotos dos slides (só locais, fora do git)
+│   ├── poc1.context_compaction/                 # POC 1: compactação da conversa (resumo + últimos turnos literais)
+│   ├── poc2.retry_behavior_529_vs_429/          # POC 2: retry do SDK em 529 x 429 (MockTransport, sem API)
+│   └── poc3.optimize_multi_turn_agent/          # POC 3: agente de vários turnos com e sem cache_control
 ├── README.md
 └── requirements.txt   # Dependências do projeto
 ```
+
+## POCs
+
+| Módulo | POC | Tema |
+| ------ | --- | ---- |
+| 2 | [POC 1 — Loop quebrado x erro estruturado](modulo_2_agentic_architecture_and_orchestration/poc1.fix_broken_loop_with_structured_error/README.md) | Como a saída ambígua de uma ferramenta faz o agente entrar em loop, e como um erro estruturado (`status` / `error` / `next_action`) corrige isso |
+| 2 | [POC 2 — Coordenador e subagentes em paralelo](modulo_2_agentic_architecture_and_orchestration/poc2.coordinator_subagents_parallel/README.md) | Orquestração multiagente com o Claude Agent SDK: delegação por `description`, disparo paralelo de subagentes, isolamento de contexto e menor privilégio |
+| 3 | [POC 1 — Servidor MCP in-process](modulo_3_toolDesign_and_MCP/poc1.mcpserver/README.md) | Servidor MCP criado com o Claude Agent SDK (`@tool` + `create_sdk_mcp_server`) e uma tool que conta os arquivos de um repositório do GitHub por extensão: nome `mcp__<servidor>__<tool>`, `tools` x `allowed_tools`, erros estruturados e credencial (`GITHUB_TOKEN`) no ambiente |
+| 4 | [POC 1 — Configuração do Claude Code de um projeto](modulo_4_configurations_and_workflows/poc1.cloudeconfiguration/README.md) | Refatoração de um `CLAUDE.md` inchado (`before/`) em peças com papéis distintos (`after/`): `CLAUDE.md` enxuto, `.claude/rules/` carregadas por `paths:`, skill `/review` com `context: fork`, permissões em `settings.json` e hook `PreToolUse` que audita e bloqueia comandos Bash |
+| 5 | [POC 1 — Extração estruturada de contratos](modulo_5_promptEngeneering_and_structuredOutput/poc1.extractor/README.pt-BR.md) | Extração de metadados de contratos com schema Pydantic como tool (`strict: true` + `tool_choice` forçado), validação semântica em código, retry com o erro devolvido como `tool_result` (e o caso em que o retry não resolve: fonte inconsistente → revisão humana) e extração em lote pela Message Batches API (`custom_id`, 50% do custo) |
 
 ## Referências
 
